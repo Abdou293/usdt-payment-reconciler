@@ -1,35 +1,25 @@
 # How I built it
 
-This project was built with **AI-assisted development**: I worked with an AI coding assistant
-(Claude, by Anthropic) acting as a pair programmer, while I owned the requirements, the rules and
-every approval. This page explains how, because I think the process matters as much as the code.
+I led this project as product owner and technical lead. I defined the problem and the requirements,
+made the architecture, scope and trade-off decisions, and set the security, testing and honesty
+standards the project had to meet. The code was written by an AI coding assistant (Claude Code) under
+my direction. I ran the work in seven phases, approved each phase only after its results passed tests
+and checks, and decided when the project was ready to publish.
 
-## My role
+Key decisions I made:
 
-- **Wrote the specification:** features, order states, edge cases (duplicates, tolerances, late
-  payments, wrong token or network, reorgs), the stack and the hosting constraints.
-- **Set non-negotiable security rules before any code was written,** for example:
-  - no private keys, seed phrases or signing code anywhere; watch-only addresses only;
-  - never hardcode secrets; `.env` git-ignored from the first commit;
-  - secret scanning (gitleaks) as a pre-commit hook, full history scan before every push, and my
-    explicit confirmation before the first push;
-  - integer-safe money arithmetic, no floating point;
-  - token contract addresses taken from official sources and **verified on-chain by a script**, never
-    guessed;
-  - no fake metrics: only report what tests actually produced;
-  - no real money: mainnet is read-only, end-to-end tests use testnets or a simulator.
-- **Ran the project in 7 phases** and reviewed and approved each one before the next started:
-  1. repository and security tooling, 2. core logic and tests, 3. chain adapters,
-  4. notifications and Telegram bot, 5. API and dashboard, 6. deployment, 7. documentation.
-
-## The AI's role
-
-The assistant proposed designs, wrote most of the code and tests, ran them, and explained each
-decision to me in plain language so I could follow and question it.
+- **Security rules before any code:** a watch-only design with no private keys or signing code,
+  secrets only in a git-ignored `.env`, gitleaks on every commit and push, USDT contract addresses
+  verified on-chain, and no real money in any test.
+- **Expanded the scope** from TRON and Arbitrum to BNB Smart Chain and Ethereum, and required all four
+  networks to be visible in the public demo.
+- **Added account recovery:** password change, a one-time reset code sent only to the admin's
+  Telegram, and an emergency reset for the server owner.
+- **Kept the repository private** until the final documentation phase, then published it.
 
 ## Verification, not trust
 
-Nothing was accepted because the AI said it worked. Problems found along the way, and how:
+Nothing was accepted on the assistant's word. Problems found along the way, and how:
 
 | Problem | How it was caught |
 | --- | --- |

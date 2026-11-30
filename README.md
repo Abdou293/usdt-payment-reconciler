@@ -229,7 +229,9 @@ gitleaks. Hosted on Render (free plan) for the demo.
 
 ## How it was built
 
-Built with AI-assisted development; see [docs/HOW_I_BUILT_IT.md](docs/HOW_I_BUILT_IT.md).
+I led this project as product owner and technical lead: I set the requirements, the architecture and
+the security rules, and approved every phase. The code was written by an AI coding assistant
+(Claude Code) under my direction. Details and key decisions: [docs/HOW_I_BUILT_IT.md](docs/HOW_I_BUILT_IT.md).
 
 ## Disclaimer
 
